@@ -1,0 +1,29 @@
+import { Resend } from 'resend';
+import { getResendConfig } from '@/lib/env';
+
+export async function sendPasswordResetEmail(to: string, code: string): Promise<void> {
+  const { apiKey, from } = getResendConfig();
+  const resend = new Resend(apiKey);
+
+  const { error } = await resend.emails.send({
+    from,
+    to,
+    subject: 'Password Reset Code - Freedom Tech Center',
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <h2 style="color: #333;">Password Reset Request</h2>
+        <p style="color: #666;">You requested a password reset for your Freedom Tech Center account.</p>
+        <p style="color: #666;">Your password reset code is:</p>
+        <div style="background: #f4f4f4; padding: 20px; text-align: center; margin: 20px 0; border-radius: 8px;">
+          <span style="font-size: 32px; font-weight: bold; color: #333; letter-spacing: 5px;">${code}</span>
+        </div>
+        <p style="color: #666;">This code expires in 15 minutes.</p>
+        <p style="color: #999; font-size: 12px;">If you did not request this, you can ignore this email.</p>
+      </div>
+    `,
+  });
+
+  if (error) {
+    throw new Error(error.message || 'Failed to send reset email');
+  }
+}

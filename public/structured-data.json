@@ -1,0 +1,56 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Freedom Tech Center",
+  "description": "Professional cleaning and course registration system for Freedom Tech Center. Developed by Atbriz Nicholus Software Developer in Kampala, Uganda.",
+  "url": "https://freedom-tech-center.vercel.app",
+  "applicationCategory": "EducationApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Atbriz Nicholus",
+    "email": "atbriz256@gmail.com",
+    "jobTitle": "Software Developer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kampala",
+      "addressCountry": "Uganda"
+    },
+    "url": "https://freedom-tech-center.vercel.app"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Freedom Tech Center",
+    "url": "https://freedom-tech-center.vercel.app"
+  },
+  "datePublished": "2026-05-31",
+  "dateModified": "2026-05-31",
+  "inLanguage": "en-US",
+  "isAccessibleForFree": true,
+  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "softwareVersion": "1.0",
+  "keywords": [
+    "cleaning registration",
+    "course registration",
+    "student management",
+    "education system",
+    "tech center",
+    "Atbriz Nicholus",
+    "software development"
+  ],
+  "mainEntity": {
+    "@type": "WebSite",
+    "name": "Freedom Tech Center",
+    "url": "https://freedom-tech-center.vercel.app",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://freedom-tech-center.vercel.app/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+}

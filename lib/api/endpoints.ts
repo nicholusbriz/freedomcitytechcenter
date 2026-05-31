@@ -1,0 +1,60 @@
+/** API route constants — add new routes here when implementing features */
+export const API_ENDPOINTS = {
+  AUTH: {
+    LOGIN: '/api/auth/login',
+    REGISTER: '/api/auth/register',
+    LOGOUT: '/api/auth/logout',
+    ME: '/api/auth/me',
+    FORGOT_PASSWORD: '/api/auth/forgot-password',
+    RESET_PASSWORD: '/api/auth/reset-password',
+  },
+  USERS: {
+    ALL: '/api/users',
+    PROFILE: '/api/users/profile',
+    PROFILE_BY_ID: (id: string) => `/api/users/${id}/profile`,
+    SETTINGS: '/api/user/settings',
+    ADMIN_ROLE: (userId: string) => `/api/admin/users/${userId}/role`,
+    ADMIN_DELETE: (userId: string) => `/api/admin/users/${userId}`,
+  },
+  ACADEMICS: {
+    SUBMISSIONS: '/api/academics/submissions',
+    MY_SUBMISSION: '/api/academics/submissions/my',
+    SUBMIT_COURSES: '/api/academics/submissions',
+    INTERNSHIP: '/api/academics/internship',
+    WEEKLY_GRADES: '/api/academics/weekly-grades',
+    COURSE_WEEKLY_GRADES: (submissionId: string, courseIndex: number) =>
+      `/api/tutor/submissions/${submissionId}/courses/${courseIndex}/weekly-grades`,
+    SUBMIT_WEEKLY_GRADE: '/api/tutor/weekly-grades',
+    GRADE_LOGS: '/api/admin/grade-logs',
+    REPORTS: '/api/admin/reports',
+    STAFF: '/api/academics/staff',
+    ASSIGNED_USERS: '/api/tutor/assigned-users',
+    BULK_ASSIGN_TUTOR: '/api/admin/tutors/bulk-assign',
+    USERS: '/api/admin/users',
+    USER_BY_ID: (id: string) => `/api/admin/users/${id}`,
+  },
+  CLEANING: {
+    USER_DASHBOARD: '/api/cleaning/user',
+    ADMIN_DASHBOARD: '/api/cleaning/admin',
+    REGISTER: '/api/cleaning/register',
+    REQUEST_CHANGE: '/api/cleaning/request-change',
+    MARK_ATTENDANCE: '/api/cleaning/attendance',
+    CREATE_WEEK: '/api/cleaning/admin/create-week',
+    TOGGLE_EDITS: '/api/cleaning/admin/toggle-edits',
+    MANUAL_ASSIGN: '/api/cleaning/admin/manual-assign',
+    SEARCH_USERS: '/api/cleaning/admin/search-users',
+    DAY: (id: string) => `/api/cleaning/admin/days/${id}`,
+    REGISTRATION: (userId: string) => `/api/cleaning/admin/registrations/${userId}`,
+    APPROVE_CHANGE: (userId: string) => `/api/cleaning/admin/approve-change/${userId}`,
+    DENY_CHANGE: (userId: string) => `/api/cleaning/admin/deny-change/${userId}`,
+  },
+  DIRECTORY: {
+    USERS: '/api/directory/users',
+  },
+  NOTIFICATIONS: {
+    ALL: '/api/notifications',
+  },
+  ANALYTICS: {
+    DASHBOARD: '/api/admin/analytics',
+  },
+} as const;
