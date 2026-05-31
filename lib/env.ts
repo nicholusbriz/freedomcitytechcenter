@@ -7,27 +7,17 @@ export function requireEnv(name: string): string {
   return value;
 }
 
-/** Resend sandbox sender — only delivers to your Resend account email until a domain is verified. */
-const RESEND_SANDBOX_FROM = 'onboarding@resend.dev';
-
-const PLACEHOLDER_FROM_PATTERN = /yourdomain\.com|example\.com|changeme|placeholder/i;
-
-export function getResendConfig() {
-  const configuredFrom = process.env.RESEND_FROM_EMAIL?.trim();
-  const from =
-    configuredFrom && !PLACEHOLDER_FROM_PATTERN.test(configuredFrom)
-      ? configuredFrom
-      : RESEND_SANDBOX_FROM;
-
-  if (configuredFrom && from !== configuredFrom) {
-    console.warn(
-      `[email] RESEND_FROM_EMAIL "${configuredFrom}" looks like a placeholder. Using ${RESEND_SANDBOX_FROM} instead.`
-    );
-  }
-
+/** Nodemailer configuration */
+export function getNodemailerConfig() {
   return {
-    apiKey: requireEnv('RESEND_API_KEY'),
-    from,
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: parseInt(process.env.SMTP_PORT || '587'),
+    secure: process.env.SMTP_SECURE === 'true',
+    auth: {
+      user: requireEnv('SMTP_USER'),
+      pass: requireEnv('SMTP_PASSWORD'),
+    },
+    from: process.env.SMTP_FROM || requireEnv('SMTP_USER'),
   };
 }
 

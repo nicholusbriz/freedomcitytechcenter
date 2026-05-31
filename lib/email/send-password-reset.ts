@@ -1,12 +1,12 @@
-import { Resend } from 'resend';
-import { getResendConfig } from '@/lib/env';
+import nodemailer from 'nodemailer';
+import { getNodemailerConfig } from '@/lib/env';
 
 export async function sendPasswordResetEmail(to: string, code: string): Promise<void> {
-  const { apiKey, from } = getResendConfig();
-  const resend = new Resend(apiKey);
+  const config = getNodemailerConfig();
+  const transporter = nodemailer.createTransport(config);
 
-  const { error } = await resend.emails.send({
-    from,
+  const mailOptions = {
+    from: config.from,
     to,
     subject: 'Password Reset Code - Freedom Tech Center',
     html: `
@@ -21,9 +21,11 @@ export async function sendPasswordResetEmail(to: string, code: string): Promise<
         <p style="color: #999; font-size: 12px;">If you did not request this, you can ignore this email.</p>
       </div>
     `,
-  });
+  };
 
-  if (error) {
-    throw new Error(error.message || 'Failed to send reset email');
+  try {
+    await transporter.sendMail(mailOptions);
+  } catch (error) {
+    throw new Error(error instanceof Error ? error.message : 'Failed to send reset email');
   }
 }
